@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+} 
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 50px auto;
+  padding: 30px;
+
+}
+
+.navbar {
+    display: flex;
+    background-color: #333;
+    color: white;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.brand-title {
+    font-size: 1.5em;
+    line-height: 60px;
+}
+
+.navbar-links {
+    height: 100%;
+}
+.navbar-links ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.navbar-links li {
+    padding: 0 10px;
+}
+
+
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    line-height: 60px;
+    display: block;
+}
+
+.navbar-links a:hover {
+    background-color: #444;
+}
+
+.toggle-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+}
+.toggle-button .bar {
+    height: 3px;
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+
+section {
+  text-align: center;
+  color: aqua;
+  margin: 10px;
+}
+
+section h1 {
+  margin-top: 25%;
+}
+
+#Home {
+  height: 100vh;
+  background-color: black;
+  color: aqua;
+}
+#About {
+  height: 100vh;
+  background-color: rgb(198, 40, 40);
+  color: white;
+}
+#service {
+  height: 100vh;
+  background-color: rgb(23, 104, 26);
+  color: white;
+}
+#portfolio {
+  height: 100vh;
+  background-color: rgb(23, 62, 104);
+  color: white;
+}
+#career {
+  height: 100vh;
+  background-color: rgb(104, 23, 104);
+  color: white;
+}
+#contact {
+  height: 100vh;
+  background-color: rgb(23, 104, 54);
+  color: white;
+}
+
+/* ------------------ Responsive Navbar ------------------ */
+  @media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toggle-button {
+        display: flex;
+        position: absolute;
+        top: 13%;
+        right: 10%;
+        list-style: none;
+    }
+
+    .navbar-links {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+        opacity: 0;
+    }
+
+    .navbar-links ul {
+        flex-direction: column;
+        width: 100%;
+         
+        
+    }
+
+    .navbar-links li {
+        text-align: center;
+          list-style: none;
+          
+    }
+
+    .navbar-links a {
+        padding: 10px;
+        line-height: 20px;
+        position: relative;
+        top: -15px;
+     
+       
+    }
+
+    .navbar.active .navbar-links {
+        max-height: 300px;
+        opacity: 1;
+        transition: max-height 0.5s ease-in, opacity 0.5s ease-in;
+    }
+
+    
+    .navbar.active .toggle-button .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar.active .toggle-button .bar:nth-child(1) {
+        transform: translateY(8px) rotate(55deg);
+    }
+
+    .navbar.active .toggle-button .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-55deg);
+    }
+}
